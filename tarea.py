@@ -18,7 +18,7 @@ class Alumno(Persona):
         return self.carnet
 
     def __str__(self):
-        return f"Nombre: {self.nombre} | Carnet: {self.carnet} | Promedio: {self.promedio}"
+        return f"{self.nombre} | Carnet: {self.carnet} | Promedio: {self.promedio}"
 
 
 # Subclase Instructor
@@ -28,7 +28,7 @@ class Instructor(Persona):
         self.especialidad = especialidad
 
 
-# Clase que gestiona los alumnos
+# Clase que maneja los alumnos
 class Academia:
     def __init__(self):
         self.alumnos = []
@@ -37,34 +37,33 @@ class Academia:
         nombre = input("Nombre del alumno: ")
         carnet = input("Carnet: ")
 
-        # Verifica que el carnet no se repita
+        # Revisar que no se repita el carnet
         for alumno in self.alumnos:
             if alumno.get_carnet() == carnet:
-                print("❌ El carnet ya existe.")
+                print("Ese carnet ya está usado ")
                 return
 
         promedio = float(input("Promedio: "))
-        nuevo_alumno = Alumno(nombre, carnet, promedio)
-        self.alumnos.append(nuevo_alumno)
-        print("✅ Alumno inscrito correctamente.")
+        self.alumnos.append(Alumno(nombre, carnet, promedio))
+        print("Alumno agregado ")
 
     def listar(self):
         if not self.alumnos:
-            print("No hay alumnos inscritos.")
+            print("Aún no hay alumnos ")
             return
 
-        print("\n📋 LISTA DE ALUMNOS")
+        print("\nAlumnos inscritos:")
         for alumno in self.alumnos:
             print(alumno)
 
     def buscar(self):
-        carnet = input("Ingrese el carnet a buscar: ")
+        carnet = input("Carnet a buscar: ")
         for alumno in self.alumnos:
             if alumno.get_carnet() == carnet:
-                print("🔎 Alumno encontrado:")
+                print("Lo encontré ")
                 print(alumno)
                 return
-        print("❌ Alumno no encontrado.")
+        print("No existe ese alumno ")
 
 
 # Clase principal
@@ -75,13 +74,13 @@ class Main:
     def ejecutar(self):
         while True:
             print("""
-===== MENÚ =====
-1. Inscribir alumno
-2. Listar alumnos
-3. Buscar alumno por carnet
+----- MENÚ -----
+1. Agregar alumno
+2. Ver alumnos
+3. Buscar alumno
 4. Salir
 """)
-            opcion = input("Seleccione una opción: ")
+            opcion = input("Elige una opción: ")
 
             match opcion:
                 case "1":
@@ -91,13 +90,12 @@ class Main:
                 case "3":
                     self.academia.buscar()
                 case "4":
-                    print("👋 Saliendo del sistema...")
+                    print("Listo, cerrando programa ")
                     break
                 case _:
-                    print("⚠ Opción inválida.")
+                    print("Opción no válida ")
 
 
-# Ejecutar el programa
+# Ejecutar programa
 if __name__ == "__main__":
-    app = Main()
-    app.ejecutar()
+    Main().ejecutar()
